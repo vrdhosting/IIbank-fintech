@@ -1,6 +1,28 @@
+<<<<<<< HEAD
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
+=======
+### Django ###
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media
+.ibenv
+DS_Store
+
+# If your build process includes running collectstatic, then you probably don't need or want to include staticfiles/
+# in your Git repository. Update and uncomment the following line accordingly.
+# <django-project-name>/staticfiles/
+
+### Django.Python Stack ###
+# Byte-compiled / optimized / DLL files
+*.py[cod]
+>>>>>>> 99da189 ( Initial Commit)
 *$py.class
 
 # C extensions
@@ -27,8 +49,13 @@ share/python-wheels/
 MANIFEST
 
 # PyInstaller
+<<<<<<< HEAD
 #   Usually these files are written by a python script from a template
 #   before PyInstaller builds the exe, so as to inject date/other infos into it.
+=======
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+>>>>>>> 99da189 ( Initial Commit)
 *.manifest
 *.spec
 
@@ -46,13 +73,18 @@ htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
+<<<<<<< HEAD
 *.py.cover
+=======
+*.py,cover
+>>>>>>> 99da189 ( Initial Commit)
 .hypothesis/
 .pytest_cache/
 cover/
 
 # Translations
 *.mo
+<<<<<<< HEAD
 *.pot
 
 # Django stuff:
@@ -60,6 +92,10 @@ cover/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+=======
+
+# Django stuff:
+>>>>>>> 99da189 ( Initial Commit)
 
 # Flask stuff:
 instance/
@@ -92,6 +128,7 @@ ipython_config.py
 #   However, in case of collaboration, if having platform-specific dependencies or dependencies
 #   having no cross-platform support, pipenv may install dependencies that don't work, or not
 #   install all needed dependencies.
+<<<<<<< HEAD
 # Pipfile.lock
 
 # UV
@@ -99,12 +136,16 @@ ipython_config.py
 #   This is especially recommended for binary packages to ensure reproducibility, and is more
 #   commonly ignored for libraries.
 # uv.lock
+=======
+#Pipfile.lock
+>>>>>>> 99da189 ( Initial Commit)
 
 # poetry
 #   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
 #   This is especially recommended for binary packages to ensure reproducibility, and is more
 #   commonly ignored for libraries.
 #   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+<<<<<<< HEAD
 # poetry.lock
 # poetry.toml
 
@@ -123,6 +164,17 @@ ipython_config.py
 #   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
 #   in the .venv directory. It is recommended not to include this directory in version control.
 .pixi
+=======
+#poetry.lock
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#pdm.lock
+#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
+#   in version control.
+#   https://pdm.fming.dev/#use-with-ide
+.pdm.toml
+>>>>>>> 99da189 ( Initial Commit)
 
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
 __pypackages__/
@@ -131,6 +183,7 @@ __pypackages__/
 celerybeat-schedule
 celerybeat.pid
 
+<<<<<<< HEAD
 # Redis
 *.rdb
 *.aof
@@ -144,12 +197,17 @@ rabbitmq-data/
 # ActiveMQ
 activemq-data/
 
+=======
+>>>>>>> 99da189 ( Initial Commit)
 # SageMath parsed files
 *.sage.py
 
 # Environments
 .env
+<<<<<<< HEAD
 .envrc
+=======
+>>>>>>> 99da189 ( Initial Commit)
 .venv
 env/
 venv/
@@ -182,6 +240,7 @@ dmypy.json
 cython_debug/
 
 # PyCharm
+<<<<<<< HEAD
 #   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
 #   and can be added to the global gitignore or merged into this file.  For a more nuclear
@@ -216,3 +275,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+=======
+#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#  and can be added to the global gitignore or merged into this file.  For a more nuclear
+#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
+#.idea/
+
+# End of https://www.toptal.com/developers/gitignore/api/django
+>>>>>>> 99da189 ( Initial Commit)
