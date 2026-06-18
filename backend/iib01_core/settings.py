@@ -12,27 +12,30 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import os
-import datetime, timedelta
+import datetime
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-8c&pj_fixia%h-v=aecq3)oy#*j28azv*oq^rmyb2e_+$u##!9'
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG_FLAG')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -77,8 +80,12 @@ WSGI_APPLICATION = 'iib01_core.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('DB01_NAME'),
+        'USER': os.getenv('DB01_USER'),
+        'PASSWORD': os.getenv('DB01_PASSWORD'),
+        'HOST': os.getenv('DB01_HOST'),
+        'PORT': os.getenv('DB01_PORT'),
     }
 }
 
@@ -107,14 +114,64 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+USE_TZ = True
+TIME_ZONE = 'Asia/Kolkata'
 
 USE_I18N = True
 
-USE_TZ = True
+
 
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# JAZZMIN SETTINGS
+JAZZMIN_SETTINGS = {
+    "site_title": os.getenv('JAZZMIN_SITE_TITLE'),
+    "site_header": os.getenv('JAZZMIN_SITE_HEADER'),
+    "site_brand": os.getenv('JAZZMIN_SITE_BRANDING'),
+    #"site_logo": "books/img/logo.png",
+    #"login_logo": None,
+    "welcome_sign": "IIBank Admin Panel",
+    "copyright": os.getenv('JAZZMIN_COPYRIGHT'),
+    "search_model": ["auth.User", "auth.Group"],
+    "user_avatar": None,
+    "use_google_fonts_cdn": True,
+    "show_ui_builder": os.getenv('JAZZMIN_SHOW_UI_BUILDER'),
+
+    ############
+    # Top Menu #
+    ############
+
+    # Links to put along the top menu
+    "topmenu_links": [
+
+        # Url that gets reversed (Permissions can be added)
+        {"name": "Home",  "url": "admin:index", "permissions": ["auth.view_user"]},
+
+        # external url that opens in a new window (Permissions can be added)
+        {"name": "Support", "url": "https://github.com/farridav/django-jazzmin/issues", "new_window": True},
+
+        # model admin to link to (Permissions checked against model)
+        {"model": "auth.User"},
+
+        # App with dropdown menu to all its models pages (Permissions checked against models)
+        {"app": "books"},
+    ],
+
+    #############
+    # User Menu #
+    #############
+
+    # Additional links to include in the user menu on the top right ("app" url type is not allowed)
+    "usermenu_links": [
+        {"name": "Support", "url": "https://github.com/farridav/django-jazzmin/issues", "new_window": True},
+        {"model": "auth.user"}
+    ],
+
+    
+
+}
