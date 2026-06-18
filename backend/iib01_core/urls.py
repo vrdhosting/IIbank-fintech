@@ -16,11 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from django.conf import settings
 
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    
+    #path('admin/', admin.site.urls),
+    path(f"{settings.ADMIN_URL}", admin.site.urls),  # Use the custom admin URL from settings
+
 
     # API URLs
     path('api/v1/', include('apis.urls')),

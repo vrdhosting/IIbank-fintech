@@ -11,6 +11,7 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'iib01_core.settings')
+#os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'iib01_core.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'iib01_settings.development')
 
 application = get_wsgi_application()
